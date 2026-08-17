@@ -535,7 +535,6 @@ class Table(object):
         for column in columns:
             if not self.has_column(column):
                 return False
-        indexes = self.db.inspect.get_indexes(self.name, schema=self.db.schema)
         for index in indexes:
             idx_columns = index.get("column_names", [])
             if len(columns.intersection(idx_columns)) == len(columns):
