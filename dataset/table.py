@@ -231,11 +231,6 @@ class Table(object):
             columns.extend(
                 col for col in row.keys() if (col not in columns) and (col not in keys)
             )
-
-            # bindparam requires names to not conflict (cannot be "id" for id)
-            for key in keys:
-                row["_%s" % key] = row[key]
-                row.pop(key)
             chunk.append(row)
 
             # Update when chunk_size is fulfilled or this is the last row
