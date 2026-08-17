@@ -691,13 +691,6 @@ class Table(object):
 
         columns = []
         clauses = []
-        for column in args:
-            if isinstance(column, ClauseElement):
-                clauses.append(column)
-            else:
-                if not self.has_column(column):
-                    raise DatasetException("No such column: %s" % column)
-                columns.append(self.table.c[column])
 
         clause = self._args_to_clause(_filter, clauses=clauses)
         if not len(columns):
