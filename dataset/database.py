@@ -48,17 +48,11 @@ class Database(object):
 
         if len(parsed_url.query):
             query = parse_qs(parsed_url.query)
-            if schema is None:
-                schema_qs = query.get("schema", query.get("searchpath", []))
-                if len(schema_qs):
-                    schema = schema_qs.pop()
 
         self.schema = schema
         self.engine = create_engine(url, **engine_kwargs)
         self.is_postgres = self.engine.dialect.name == "postgresql"
         self.is_sqlite = self.engine.dialect.name == "sqlite"
-        if on_connect_statements is None:
-            on_connect_statements = []
 
         def _run_on_connect(dbapi_con, con_record):
             # reference:
@@ -70,9 +64,6 @@ class Database(object):
         if self.is_sqlite and parsed_url.path != "" and sqlite_wal_mode:
             # we only enable WAL mode for sqlite databases that are not in-memory
             on_connect_statements.append("PRAGMA journal_mode=WAL")
-
-        if len(on_connect_statements):
-            event.listen(self.engine, "connect", _run_on_connect)
 
         self.types = Types(is_postgres=self.is_postgres)
         self.url = url
