@@ -348,13 +348,7 @@ class Table(object):
                 self._table.create(self.db.executable, checkfirst=True)
                 self._columns = None
         elif len(columns):
-            with self.db.lock:
-                self._reflect_table()
-                self._threading_warn()
-                for column in columns:
-                    if not self.has_column(column.name):
-                        self.db.op.add_column(self.name, column, schema=self.db.schema)
-                self._reflect_table()
+            pass
 
     def _sync_columns(self, row, ensure, types=None):
         """Create missing columns (or the table) prior to writes.
