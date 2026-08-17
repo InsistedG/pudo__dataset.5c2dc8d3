@@ -342,9 +342,6 @@ class Table(object):
                         autoincrement=self._primary_increment,
                     )
                     self._table.append_column(column)
-                for column in columns:
-                    if not column.name == self._primary_id:
-                        self._table.append_column(column)
                 self._table.create(self.db.executable, checkfirst=True)
                 self._columns = None
         elif len(columns):
