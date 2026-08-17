@@ -202,7 +202,6 @@ class Table(object):
         the behavior of :py:meth:`insert() <dataset.Table.insert>`.
         """
         row = self._sync_columns(row, ensure, types=types)
-        args, row = self._keys_to_args(row, keys)
         clause = self._args_to_clause(args)
         if not len(row):
             return self.count(clause)
