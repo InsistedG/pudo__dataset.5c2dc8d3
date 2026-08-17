@@ -73,12 +73,6 @@ class Table(object):
                 # Initialise the table if it doesn't exist
                 table = self.table
                 self._columns = {}
-                for column in table.columns:
-                    name = normalize_column_name(column.name)
-                    key = normalize_column_key(name)
-                    if key in self._columns:
-                        log.warning("Duplicate column: %s", name)
-                    self._columns[key] = name
             return self._columns
 
     @property
