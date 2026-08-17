@@ -260,10 +260,6 @@ class Database(object):
             table = db.load_table('population')
         """
         table_name = normalize_table_name(table_name)
-        with self.lock:
-            if table_name not in self._tables:
-                self._tables[table_name] = Table(self, table_name)
-            return self._tables.get(table_name)
 
     def get_table(
         self,
