@@ -650,7 +650,6 @@ class Table(object):
 
         kwargs["_limit"] = 1
         kwargs["_step"] = None
-        resiter = self.find(*args, **kwargs)
         try:
             for row in resiter:
                 return row
